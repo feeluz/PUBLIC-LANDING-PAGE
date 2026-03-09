@@ -1,517 +1,109 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inglês na Barca</title>
+
 <style>
-  :root{
-    --blue-deep:#020b7a;
-    --blue-main:#0b1fb3;
-    --blue-glow:#2b49ff;
-    --white:#ffffff;
-    --white-soft:rgba(255,255,255,0.88);
-    --card:rgba(255,255,255,0.08);
-    --card-border:rgba(255,255,255,0.16);
-    --shadow:0 18px 50px rgba(0,0,0,0.28);
-  }
+:root{
+--blue-deep:#020b7a;
+--blue-main:#0b1fb3;
+--white:#ffffff;
+--white-soft:rgba(255,255,255,0.88);
+--card:rgba(255,255,255,0.08);
+}
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,Helvetica,sans-serif;
+color:white;
+background:radial-gradient(circle at top,#1b33da 0%,#0a1598 28%,#030b73 56%,#01044d 100%);
+min-height:100vh;
+}
 
-  body{
-    font-family:Arial,Helvetica,sans-serif;
-    color:var(--white);
-    background:
-      radial-gradient(circle at top center, #1b33da 0%, #0a1598 28%, #030b73 56%, #01044d 100%);
-    min-height:100vh;
-    overflow-x:hidden;
-  }
+.container{width:min(1100px,92%);margin:auto}
 
-  a{text-decoration:none;color:inherit}
+header{padding:30px 0;text-align:center}
 
-  .page{
-    position:relative;
-    min-height:100vh;
-    overflow:hidden;
-  }
+.logo{max-width:420px;width:100%;margin:auto;display:block}
 
-  .glow{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.18), transparent 28%),
-      radial-gradient(circle at 50% 18%, rgba(84,133,255,0.18), transparent 40%);
-    z-index:0;
-  }
+.hero{text-align:center;padding:40px 0}
 
-  .container{
-    width:min(1120px, calc(100% - 32px));
-    margin:0 auto;
-    position:relative;
-    z-index:2;
-  }
+.hero h1{font-size:3rem;font-weight:900;margin-bottom:20px}
 
-  header{padding:24px 0}
+.hero p{
+font-size:1.1rem;
+line-height:1.7;
+color:var(--white-soft);
+max-width:700px;
+margin:auto;
+}
 
-  .nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    border-top:2px solid rgba(255,255,255,0.72);
-    border-bottom:2px solid rgba(255,255,255,0.72);
-    padding:16px 0;
-  }
+.btn{
+margin-top:40px;
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:16px 28px;
+border-radius:999px;
+font-weight:900;
+background:white;
+color:#0b1fb3;
+text-decoration:none;
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+transition:.3s;
+}
 
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    font-weight:800;
-    letter-spacing:.3px;
-    font-size:1.2rem;
-    text-transform:uppercase;
-  }
+.btn:hover{
+transform:translateY(-4px) scale(1.02);
+}
 
-  .brand-mark{font-size:1.5rem;line-height:1}
+.boat{
+display:inline-block;
+animation:boatFloat 2.8s ease-in-out infinite;
+}
 
-  .nav-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:18px;
-    color:var(--white-soft);
-    font-weight:600;
-  }
+@keyframes boatFloat{
+0%,100%{transform:translateY(0) rotate(0deg)}
+25%{transform:translateY(-2px) rotate(-3deg)}
+75%{transform:translateY(2px) rotate(3deg)}
+}
 
-  .hero{
-    padding:54px 0 40px;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    gap:42px;
-    align-items:center;
-  }
-
-  .eyebrow{
-    display:inline-block;
-    border:1px solid rgba(255,255,255,0.2);
-    background:rgba(255,255,255,0.08);
-    padding:10px 16px;
-    border-radius:999px;
-    font-size:.95rem;
-    font-weight:700;
-    color:#eef4ff;
-    margin-bottom:20px;
-    backdrop-filter:blur(8px);
-  }
-
-  h1{
-    font-size:clamp(2.4rem, 5vw, 4.8rem);
-    line-height:.98;
-    font-weight:900;
-    text-transform:uppercase;
-    text-shadow:0 3px 10px rgba(0,0,0,0.18);
-    margin-bottom:18px;
-  }
-
-  .hero p{
-    font-size:1.1rem;
-    line-height:1.8;
-    color:var(--white-soft);
-    max-width:660px;
-  }
-
-  .hero strong{color:#ffffff}
-
-  .hero-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    margin-top:28px;
-  }
-
-  .btn{
-    padding:16px 28px;
-    border-radius:999px;
-    font-weight:900;
-    letter-spacing:.2px;
-    transition:.28s ease;
-    border:2px solid transparent;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-width:220px;
-    box-shadow:var(--shadow);
-    position:relative;
-    overflow:hidden;
-  }
-
-  .btn-primary{
-    background:#ffffff;
-    color:var(--blue-main);
-  }
-
-  .btn-primary::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-120%;
-    width:70%;
-    height:100%;
-    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
-    transform:skewX(-20deg);
-    animation:buttonShine 3.6s infinite;
-  }
-
-  .btn-primary:hover{
-    transform:translateY(-4px) scale(1.02);
-    box-shadow:0 24px 54px rgba(0,0,0,0.36);
-  }
-
-  .btn-label{
-    position:relative;
-    z-index:2;
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-  }
-
-  .boat{
-    display:inline-block;
-    animation:boatFloat 2.8s ease-in-out infinite;
-  }
-
-  .hero-card{
-    position:relative;
-    background:linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05));
-    border:1px solid var(--card-border);
-    border-radius:28px;
-    padding:28px;
-    box-shadow:var(--shadow);
-    backdrop-filter:blur(12px);
-  }
-
-  .logo-box{
-    position:relative;
-    background:
-      radial-gradient(circle at top center, rgba(255,255,255,0.15), transparent 35%),
-      linear-gradient(180deg, #0f24c6 0%, #07139e 55%, #030c73 100%);
-    border-radius:24px;
-    padding:24px;
-    border:1px solid rgba(255,255,255,0.1);
-    overflow:hidden;
-    min-height:390px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .logo-box img{
-    width:100%;
-    max-width:520px;
-    object-fit:contain;
-    filter:drop-shadow(0 8px 12px rgba(0,0,0,0.25));
-    border-radius:14px;
-    animation:logoBob 6s ease-in-out infinite;
-  }
-
-  .sections{
-    padding:30px 0 120px;
-    position:relative;
-    z-index:2;
-  }
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:22px;
-  }
-
-  .panel{
-    background:var(--card);
-    border:1px solid var(--card-border);
-    border-radius:24px;
-    padding:28px;
-    box-shadow:var(--shadow);
-    backdrop-filter:blur(10px);
-  }
-
-  .panel h2{
-    font-size:1.45rem;
-    margin-bottom:18px;
-    text-transform:uppercase;
-    letter-spacing:.4px;
-  }
-
-  .panel p{
-    color:var(--white-soft);
-    line-height:1.8;
-    margin-bottom:12px;
-  }
-
-  .panel ul{
-    list-style:none;
-    display:grid;
-    gap:12px;
-    margin-top:12px;
-  }
-
-  .panel li{
-    color:var(--white-soft);
-    line-height:1.65;
-    padding-left:20px;
-    position:relative;
-  }
-
-  .panel li::before{
-    content:"•";
-    position:absolute;
-    left:0;
-    top:0;
-    color:#ffffff;
-    font-weight:900;
-  }
-
-  .course-levels{
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:12px;
-    margin-top:16px;
-  }
-
-  .level{
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.12);
-    padding:14px 16px;
-    border-radius:16px;
-    font-weight:700;
-    color:#ffffff;
-    text-align:center;
-  }
-
-  .quote{
-    margin-top:22px;
-    padding:18px 20px;
-    border-left:4px solid #ffffff;
-    background:rgba(255,255,255,0.08);
-    border-radius:16px;
-    font-style:italic;
-    color:#ffffff;
-  }
-
-  footer{
-    padding:0 0 80px;
-    position:relative;
-    z-index:2;
-  }
-
-  .footer-box{
-    text-align:center;
-    border-top:2px solid rgba(255,255,255,0.72);
-    border-bottom:2px solid rgba(255,255,255,0.72);
-    padding:28px 16px;
-  }
-
-  .footer-box p{
-    color:var(--white-soft);
-    margin-top:10px;
-    font-size:1rem;
-  }
-
-  .footer-box strong{
-    display:block;
-    font-size:1.8rem;
-    text-transform:uppercase;
-    letter-spacing:.8px;
-  }
-
-  .waves{
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    height:260px;
-    z-index:1;
-    opacity:.96;
-    pointer-events:none;
-  }
-
-  .wave-layer{
-    position:absolute;
-    left:0;
-    width:200%;
-    height:100%;
-    bottom:0;
-    background-repeat:repeat-x;
-    background-position:0 bottom;
-    background-size:50% 100%;
-  }
-
-  .wave-back{
-    opacity:.18;
-    animation:waveMove 18s linear infinite;
-    background-image:url("data:image/svg+xml;utf8,\
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'>\
-<path fill='white' d='M0,224L34.3,229.3C68.6,235,137,245,206,229.3C274.3,213,343,171,411,160C480,149,549,171,617,192C685.7,213,754,235,823,229.3C891.4,224,960,192,1029,165.3C1097.1,139,1166,117,1234,122.7C1302.9,128,1371,160,1406,176L1440,192L1440,320L0,320Z'/>\
-</svg>");
-  }
-
-  .wave-front{
-    opacity:.28;
-    animation:waveMoveReverse 12s linear infinite;
-    background-image:url("data:image/svg+xml;utf8,\
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'>\
-<path fill='white' d='M0,256L40,250.7C80,245,160,235,240,224C320,213,400,203,480,213.3C560,224,640,256,720,261.3C800,267,880,245,960,224C1040,203,1120,181,1200,181.3C1280,181,1360,203,1400,213.3L1440,224L1440,320L0,320Z'/>\
-</svg>");
-  }
-
-  @keyframes waveMove{
-    from{transform:translateX(0)}
-    to{transform:translateX(-50%)}
-  }
-
-  @keyframes waveMoveReverse{
-    from{transform:translateX(-50%)}
-    to{transform:translateX(0)}
-  }
-
-  @keyframes logoBob{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-8px)}
-  }
-
-  @keyframes boatFloat{
-    0%,100%{transform:translateY(0) rotate(0deg)}
-    25%{transform:translateY(-2px) rotate(-3deg)}
-    75%{transform:translateY(2px) rotate(3deg)}
-  }
-
-  @keyframes buttonShine{
-    0%{left:-120%}
-    55%{left:130%}
-    100%{left:130%}
-  }
-
-  @media (max-width:920px){
-    .hero{grid-template-columns:1fr}
-    .grid{grid-template-columns:1fr}
-  }
-
-  @media (max-width:640px){
-    .nav{flex-direction:column;align-items:flex-start}
-    .nav-links{gap:12px}
-    .hero{padding-top:36px}
-    .panel,.hero-card{padding:22px}
-    .course-levels{grid-template-columns:1fr}
-    .btn{width:100%}
-    .logo-box{min-height:auto}
-  }
+.waves{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:160px;
+background:linear-gradient(to top,rgba(255,255,255,.15),transparent);
+}
 </style>
 </head>
+
 <body>
-  <div class="page">
-    <div class="glow"></div>
 
-    <header>
-      <div class="container">
-        <div class="nav">
-          <div class="brand">
-            <span class="brand-mark">✝</span>
-            <span>Inglês na Barca</span>
-          </div>
-          <nav class="nav-links">
-            <a href="#metodologia">Metodologia</a>
-            <a href="#estrutura">Estrutura</a>
-            <a href="#tecnologia">Tecnologia</a>
-            <a href="#projeto">Projeto</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+<header class="container">
+<img src="ingles-na-barca-logo.png" class="logo" alt="Inglês na Barca Logo">
+</header>
 
-    <main>
-      <section class="hero container">
-        <div class="hero-copy">
-          <span class="eyebrow">🌊 sempre juntos nessa barca</span>
-          <h1>Inglês na Barca</h1>
+<section class="hero container">
 
-          <p><strong>Inglês na Barca</strong> é um curso gratuito de inglês criado pela Rádio Fé e Luz, pensado para acompanhar brasileiros em sua jornada de aprendizagem do inglês, do primeiro contato até a comunicação avançada.</p>
+<h1>Inglês na Barca</h1>
 
-          <p>Aqui, aprender inglês é uma <strong>travessia</strong> — não uma prova, não uma corrida, não um privilégio. O curso foi desenvolvido com foco em escuta, repetição e compreensão real da língua, respeitando o ritmo do aluno e valorizando a constância.</p>
+<p>
+<strong>Inglês na Barca</strong> é um curso gratuito de inglês criado pela Rádio Fé e Luz,
+pensado para acompanhar brasileiros em sua jornada de aprendizagem do inglês,
+do primeiro contato até a comunicação avançada.
+</p>
 
-          <div class="hero-actions">
-            <a href="https://radiofeeluz.com.br/pagina/3187473/ingles-na-barca-modulo-embarque/" class="btn btn-primary">
-              <span class="btn-label"><span class="boat">🚢</span> Começar a Jornada</span>
-            </a>
-          </div>
-        </div>
+<a href="https://feeluz.github.io/ingles-na-barca-a1-partb/" class="btn">
+<span class="boat">🚢</span> Começar a Jornada
+</a>
 
-        <div class="hero-card">
-          <div class="logo-box">
-            <img src="ingles-na-barca-logo.png" alt="Logo Inglês na Barca" />
-          </div>
-        </div>
-      </section>
+</section>
 
-      <section class="sections container">
-        <div class="grid">
-          <article class="panel" id="metodologia">
-            <h2>🧭 Metodologia</h2>
-            <ul>
-              <li>Aprendizado guiado pela <strong>escuta</strong></li>
-              <li>Vocabulário controlado e progressivo</li>
-              <li>Repetição inteligente</li>
-              <li>Gramática apresentada de forma simples e gradual</li>
-              <li>Cada palavra e frase conta com <strong>áudio integrado</strong></li>
-            </ul>
-            <p>O curso é inspirado em metodologias internacionais consolidadas, mas adaptado para o ambiente digital e para o aluno brasileiro.</p>
-          </article>
+<div class="waves"></div>
 
-          <article class="panel" id="estrutura">
-            <h2>🚢 Estrutura do Curso</h2>
-            <p>O curso é organizado em níveis que representam uma jornada de navegação. Cada etapa foi pensada para ser clara, curta, objetiva e reutilizável.</p>
-            <div class="course-levels">
-              <div class="level">Embarque</div>
-              <div class="level">Primeira Travessia</div>
-              <div class="level">Mar Aberto</div>
-              <div class="level">Correntes e Ventos</div>
-              <div class="level">Navegação Avançada</div>
-              <div class="level">Farol</div>
-            </div>
-          </article>
-
-          <article class="panel" id="tecnologia">
-            <h2>💻 Tecnologia</h2>
-            <ul>
-              <li>Hospedado gratuitamente via GitHub Pages</li>
-              <li>Áudio gerado pelo navegador (Text-to-Speech)</li>
-              <li>Conteúdo acessível em qualquer dispositivo moderno</li>
-            </ul>
-          </article>
-
-          <article class="panel" id="projeto">
-            <h2>🤝 Projeto</h2>
-            <p>Este é um projeto educativo e comunitário da Rádio Fé e Luz. Gratuito, aberto e em constante crescimento.</p>
-            <div class="quote"><strong>Sempre juntos nessa barca.</strong></div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <div class="footer-box">
-          <strong>www.radiofeeluz.com</strong>
-          <p>Projeto educativo, comunitário e gratuito.</p>
-        </div>
-      </div>
-    </footer>
-
-    <div class="waves" aria-hidden="true">
-      <div class="wave-layer wave-back"></div>
-      <div class="wave-layer wave-front"></div>
-    </div>
-  </div>
 </body>
 </html>
