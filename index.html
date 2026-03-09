@@ -4,103 +4,87 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inglês na Barca</title>
-
 <style>
 :root{
---blue-deep:#020b7a;
---blue-main:#0b1fb3;
---white:#ffffff;
---white-soft:rgba(255,255,255,0.88);
---card:rgba(255,255,255,0.08);
+  --blue-deep:#020b7a;
+  --blue-main:#0b1fb3;
+  --white:#ffffff;
+  --white-soft:rgba(255,255,255,0.88);
+  --card:rgba(255,255,255,0.08);
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,Helvetica,sans-serif;
-color:white;
-background:radial-gradient(circle at top,#1b33da 0%,#0a1598 28%,#030b73 56%,#01044d 100%);
-min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:white;
+  background:radial-gradient(circle at top,#1b33da 0%,#0a1598 28%,#030b73 56%,#01044d 100%);
+  min-height:100vh;
 }
-
 .container{width:min(1100px,92%);margin:auto}
-
 header{padding:30px 0;text-align:center}
-
 .logo{max-width:420px;width:100%;margin:auto;display:block}
-
 .hero{text-align:center;padding:40px 0}
-
 .hero h1{font-size:3rem;font-weight:900;margin-bottom:20px}
-
 .hero p{
-font-size:1.1rem;
-line-height:1.7;
-color:var(--white-soft);
-max-width:700px;
-margin:auto;
+  font-size:1.1rem;
+  line-height:1.7;
+  color:var(--white-soft);
+  max-width:700px;
+  margin:auto;
 }
-
 .btn{
-margin-top:40px;
-display:inline-flex;
-align-items:center;
-gap:10px;
-padding:16px 28px;
-border-radius:999px;
-font-weight:900;
-background:white;
-color:#0b1fb3;
-text-decoration:none;
-box-shadow:0 20px 40px rgba(0,0,0,.3);
-transition:.3s;
+  margin-top:40px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 28px;
+  border-radius:999px;
+  font-weight:900;
+  background:white;
+  color:#0b1fb3;
+  text-decoration:none;
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+  transition:.3s;
 }
-
 .btn:hover{
-transform:translateY(-4px) scale(1.02);
+  transform:translateY(-4px) scale(1.02);
 }
-
 .boat{
-display:inline-block;
-animation:boatFloat 2.8s ease-in-out infinite;
+  display:inline-block;
+  animation:boatFloat 2.8s ease-in-out infinite;
 }
-
 @keyframes boatFloat{
-0%,100%{transform:translateY(0) rotate(0deg)}
-25%{transform:translateY(-2px) rotate(-3deg)}
-75%{transform:translateY(2px) rotate(3deg)}
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-2px) rotate(-3deg)}
+  75%{transform:translateY(2px) rotate(3deg)}
 }
-
 .waves{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-height:160px;
-background:linear-gradient(to top,rgba(255,255,255,.15),transparent);
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:160px;
+  background:linear-gradient(to top,rgba(255,255,255,.15),transparent);
 }
 </style>
 </head>
-
 <body>
 
 <header class="container">
-<img src="ingles-na-barca-logo.png" class="logo" alt="Inglês na Barca Logo">
+  <img src="ingles-na-barca-logo.png" class="logo" alt="Inglês na Barca Logo">
 </header>
 
 <section class="hero container">
+  <h1>Inglês na Barca</h1>
 
-<h1>Inglês na Barca</h1>
+  <p>
+    <strong>Inglês na Barca</strong> é um curso gratuito de inglês criado pela Rádio Fé e Luz,
+    pensado para acompanhar brasileiros em sua jornada de aprendizagem do inglês,
+    do primeiro contato até a comunicação avançada.
+  </p>
 
-<p>
-<strong>Inglês na Barca</strong> é um curso gratuito de inglês criado pela Rádio Fé e Luz,
-pensado para acompanhar brasileiros em sua jornada de aprendizagem do inglês,
-do primeiro contato até a comunicação avançada.
-</p>
-
-<a href="https://feeluz.github.io/ingles-na-barca-a1-partb/" class="btn">
-<span class="boat">🚢</span> Começar a Jornada
-</a>
-
+  <a href="https://feeluz.github.io/ingles-na-barca-a1-partb/" target="_top" class="btn">
+    <span class="boat">🚢</span> Começar a Jornada
+  </a>
 </section>
 
 <div class="waves"></div>

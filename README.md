@@ -1,6 +1,6 @@
 # Inglês na Barca
 
-Versão com animação suave no botão principal e movimento sutil de ondas.
+Versão corrigida.
 
 ## Arquivos
 - index.html
@@ -10,5 +10,5 @@ Versão com animação suave no botão principal e movimento sutil de ondas.
 O botão **Começar a Jornada** leva para:
 https://feeluz.github.io/ingles-na-barca-a1-partb/
 
-## Publicar
-Envie os arquivos para o seu repositório e publique via GitHub Pages.
+## Observação
+O link usa `target="_top"` para funcionar corretamente mesmo se a página estiver embutida em iframe.
