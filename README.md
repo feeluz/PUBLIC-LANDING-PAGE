@@ -1,6 +1,6 @@
 # Inglês na Barca
 
-Versão corrigida.
+Versão com animação suave no botão principal e movimento sutil de ondas.
 
 ## Arquivos
 - index.html
@@ -8,7 +8,7 @@ Versão corrigida.
 
 ## Botão principal
 O botão **Começar a Jornada** leva para:
-https://feeluz.github.io/ingles-na-barca-a1-partb/
+https://radiofeeluz.com.br/pagina/3187473/ingles-na-barca-modulo-embarque/
 
-## Observação
-O link usa `target="_top"` para funcionar corretamente mesmo se a página estiver embutida em iframe.
+## Publicar
+Envie os arquivos para o seu repositório e publique via GitHub Pages.
